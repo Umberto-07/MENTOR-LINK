@@ -198,6 +198,10 @@ async function updateUserHeader() {
                 headerImg.src = avatarUrl;
             }
 
+            // Keep current user data available for pages that need it
+            localStorage.setItem('user_id', user.id);
+            localStorage.setItem('user_email', user.email || '');
+
             // Update sidebar badge with unread count
             try {
                 const notifs = await apiRequest('/notifications');

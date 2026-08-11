@@ -9,11 +9,27 @@ class ProfileService:
     @staticmethod
     def update_profile(user, data):
         profile = ProfileRepository.get_or_create(user)
+        profile_fields = []
         for key, value in data.items():
-            if value is not None and hasattr(profile, key):
+            if hasattr(profile, key):
                 setattr(profile, key, value)
-        profile.save(update_fields=data.keys())
+                profile_fields.append(key)
+
+        if profile_fields:
+            profile.save(update_fields=profile_fields)
         return profile
+
+    @staticmethod
+    def update_user(user, data):
+        user_fields = []
+        for key, value in data.items():
+            if hasattr(user, key):
+                setattr(user, key, value)
+                user_fields.append(key)
+
+        if user_fields:
+            user.save(update_fields=user_fields)
+        return user
 
     @staticmethod
     def add_skill(user, skill_name, skill_type):

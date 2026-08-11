@@ -4,6 +4,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView
 
 from apps.common.responses import error_response, success_response
+from apps.accounts.models import User
 from apps.accounts.repositories import UserRepository
 from apps.mentoring.repositories import MatchRepository, MentorshipPostRepository, ReviewRepository
 from apps.mentoring.serializers import MentorshipPostSerializer
@@ -29,9 +30,30 @@ class ProfileDetailView(APIView):
         return success_response(serializer.data)
 
     def patch(self, request):
-        allowed = {"bio", "department", "academic_level"}
-        data = {k: v for k, v in request.data.items() if k in allowed}
-        profile = ProfileService.update_profile(request.user, data)
+        profile_fields = {"bio", "department", "academic_level"}
+        user_fields = {"first_name", "last_name", "email", "phone"}
+
+        profile_data = {k: v for k, v in request.data.items() if k in profile_fields}
+        user_data = {k: v for k, v in request.data.items() if k in user_fields}
+
+        if "email" in user_data:
+            email = str(user_data["email"]).strip()
+            if not email:
+                return error_response("Email invalide", status=status.HTTP_400_BAD_REQUEST)
+            if User.objects.filter(email=email).exclude(id=request.user.id).exists():
+                return error_response("Email déjà utilisé", status=status.HTTP_400_BAD_REQUEST)
+            user_data["email"] = email
+
+        if "phone" in user_data:
+            phone = str(user_data["phone"]).strip()
+            if phone and User.objects.filter(phone=phone).exclude(id=request.user.id).exists():
+                return error_response("Téléphone déjà utilisé", status=status.HTTP_400_BAD_REQUEST)
+            user_data["phone"] = phone or None
+
+        if user_data:
+            ProfileService.update_user(request.user, user_data)
+
+        profile = ProfileService.update_profile(request.user, profile_data)
 
         # Handle skills if provided
         mentor_skills = request.data.get("mentor_skills")

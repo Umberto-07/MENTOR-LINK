@@ -11,14 +11,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 			const data = profile.data;
 			const user = data.user || {};
 
-			// Pre-fill name inputs - utiliser #profile-form pour cibler les champs dans le formulaire
-			const nameInput = document.querySelector('#profile-form input[type="text"]');
-			if (nameInput) nameInput.value = `${user.first_name || ''} ${user.last_name || ''}`.trim() || 'Utilisateur';
+			const fullNameInput = document.querySelector('#full_name');
+			const emailInput = document.querySelector('#email');
+			const telInput = document.querySelector('#phone');
 
-			const emailInput = document.querySelector('#profile-form input[type="email"]');
+			if (fullNameInput) fullNameInput.value = `${user.first_name || ''} ${user.last_name || ''}`.trim() || 'Utilisateur';
 			if (emailInput) emailInput.value = user.email || '';
-
-			const telInput = document.querySelector('#profile-form input[type="tel"]');
 			if (telInput) telInput.value = user.phone || '';
 
 			// Pre-fill bio
@@ -199,10 +197,22 @@ document.addEventListener('DOMContentLoaded', async () => {
 				})
 				.filter(Boolean);
 
+			const fullName = profileForm.querySelector('#full_name')?.value.trim() || '';
+			const [first_name, ...rest] = fullName.split(' ');
+			const last_name = rest.join(' ').trim();
+			const email = profileForm.querySelector('#email')?.value.trim() || '';
+			const phone = profileForm.querySelector('#phone')?.value.trim() || '';
+			const department = profileForm.querySelector('#department')?.value || '';
+			const academic_level = profileForm.querySelector('#academic_level')?.value || '';
+
 			const updateData = {
+				first_name: first_name || '',
+				last_name: last_name || '',
+				email,
+				phone,
 				bio: profileForm.querySelector('textarea')?.value || '',
-				department: profileForm.querySelectorAll('select')[0]?.value || '',
-				academic_level: profileForm.querySelectorAll('select')[1]?.value || '',
+				department,
+				academic_level,
 				mentor_skills: mentorSkills,
 				learner_skills: learnerSkills,
 			};

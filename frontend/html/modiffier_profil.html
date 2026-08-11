@@ -309,19 +309,19 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Nom complet</label>
-                <input type="text" value="Chargement..." class="form-input w-full px-4 py-3 rounded-xl">
+                <input id="full_name" name="full_name" type="text" value="Chargement..." class="form-input w-full px-4 py-3 rounded-xl">
               </div>
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Email</label>
-                <input type="email" value="email@example.com" class="form-input w-full px-4 py-3 rounded-xl">
+                <input id="email" name="email" type="email" value="email@example.com" class="form-input w-full px-4 py-3 rounded-xl">
               </div>
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Téléphone</label>
-                <input type="tel" placeholder="+225 XX XX XX XX" class="form-input w-full px-4 py-3 rounded-xl">
+                <input id="phone" name="phone" type="tel" placeholder="+225 XX XX XX XX" class="form-input w-full px-4 py-3 rounded-xl">
               </div>
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Localisation</label>
-                <input type="text" placeholder="Abidjan, Côte d'Ivoire" class="form-input w-full px-4 py-3 rounded-xl">
+                <input id="location" name="location" type="text" placeholder="Abidjan, Côte d'Ivoire" class="form-input w-full px-4 py-3 rounded-xl">
               </div>
               <div class="md:col-span-2">
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Bio</label>
@@ -342,7 +342,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Filière</label>
-                <select class="form-input w-full px-4 py-3 rounded-xl appearance-none cursor-pointer bg-white">
+                <select id="department" name="department" class="form-input w-full px-4 py-3 rounded-xl appearance-none cursor-pointer bg-white">
                   <option selected>Génie Logiciel</option>
                   <option>Cybersécurité</option>
                   <option>Data Science</option>
@@ -352,7 +352,7 @@
               </div>
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Niveau d'étude</label>
-                <select class="form-input w-full px-4 py-3 rounded-xl appearance-none cursor-pointer bg-white">
+                <select id="academic_level" name="academic_level" class="form-input w-full px-4 py-3 rounded-xl appearance-none cursor-pointer bg-white">
                   <option>Licence 1</option>
                   <option>Licence 2</option>
                   <option>Licence 3</option>

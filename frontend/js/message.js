@@ -153,13 +153,30 @@ document.addEventListener('DOMContentLoaded', async () => {
 			messageInput.value = '';
 
 			try {
-				if (!chatSocket || chatSocket.readyState !== WebSocket.OPEN) {
-					throw new Error('La connexion de chat n\'est pas ouverte');
+				if (chatSocket && chatSocket.readyState === WebSocket.OPEN) {
+					sendChatSocketMessage(content);
+					return;
 				}
-				sendChatSocketMessage(content);
+
+				// Fallback REST API send if WebSocket is unavailable
+				const restResult = await apiRequest('/messages', {
+					method: 'POST',
+					body: JSON.stringify({ conversation_id: currentConversation.id, content }),
+				});
+
+				if (restResult.success) {
+					appendMessage({
+						conversation_id: currentConversation.id,
+						sender_id: currentUserId,
+						content,
+						created_at: new Date().toISOString(),
+					});
+				} else {
+					throw new Error(restResult.message || 'Unable to send message');
+				}
 			} catch (error) {
-				console.error('WebSocket send failed', error);
-				alert('Unable to send message right now.');
+				console.error('Message send failed', error);
+				alert('Impossible d\'envoyer le message pour le moment.');
 			}
 		});
 	}
